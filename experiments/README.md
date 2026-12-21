@@ -4229,3 +4229,17 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Coincident starts
+
+[Result](../theories/current/coincident-starts.md) · [Plan](coincident-starts-plan.md), frozen before scoring. Input: [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv`, hash in `coincident-starts.sha256`. Set `D` to the folder holding `S01/retag.csv`.
+
+~~~sh
+(cd "$D" && shasum -a 256 -c -) < experiments/coincident-starts.sha256
+python3 -I experiments/coincident_starts.py --test
+python3 -I experiments/coincident_starts.py "$D/S01/retag.csv"
+python3 -I experiments/coincident_starts_posthoc.py "$D/S01/retag.csv"
+python3 -I experiments/coincident_starts_check.py "$D/S01/retag.csv"
+~~~
+
+The self-test prints `SELF-TEST PASS`. The scorer reports 3,933 rows, 272 cross-flagged wearer rows, 0 echoes, 1,151 wearer and 2,353 other onsets, and 104 bouts on 20 tags and 14 dates. The windows are C0 (|ℓ| < 50 ms) 52 vs 19.81 (O/E 2.625, p 0.001, date bootstrap 2.085–4.337), R+ 276 vs 181.92 and R− 304 vs 192.07. The verdict is `H_shared supported (exploratory)`. It also lists all 52 C0 pairs by S19A line number (header is line 1). The post hoc script reports 154 shared-click codas, then 35 vs 17.87 after removing them. Against the ±0.5 s jitter it gives C0 O/E 1.233 (primary) and 1.054 (screened). Centre/flank ratios are 0.954 and 0.795. The recount gives 52 vs 19.67 and 35 vs 17.45, with flanks 58/51 and 50/38. Runtime is a few minutes. No manual steps.
