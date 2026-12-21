@@ -175,12 +175,92 @@ def boot_diff(cases, cell1, cell0, rng):
     return float(np.percentile(out, 2.5)), float(np.percentile(out, 97.5)), len(out)
 
 
+def posthoc(codas, recs, signs, windows, offs):
+    """Post hoc, written after the frozen P1 returned INSUFFICIENT.
+
+    H1. Timeline: for each aligned pair, every whole second inside both tags'
+        focal windows, cross-tab B's state against A's state (no calls needed).
+        Then the same restricted to seconds within 60 s of a B focal coda.
+    H2. P1 with the partner's state read over its whole record (release flags
+        still applied) instead of only between its first and last focal coda.
+    """
+    import numpy as np
+    states = ["descent", "level", "other"]
+    print("## H1 timeline cross-tab, seconds (rows B state, cols A state)")
+    print("  Both orientations of each pair are listed; pooled 'all seconds' therefore counts each second twice.")
+    tot = defaultdict(int)
+    near_tot = defaultdict(int)
+    for (A, B), o in sorted(offs.items()):
+        if not windows.get(A) or not windows.get(B):
+            continue
+        lo = max(windows[B][0], windows[A][0] - o)
+        hi = min(windows[B][1], windows[A][1] - o)
+        if hi <= lo:
+            print(f"  {B}/{A}: no overlap of focal windows")
+            continue
+        fb = np.array([c["t"] for c in codas[B] if c["focal"] == 1])
+        tab, near = defaultdict(int), defaultdict(int)
+        for t in np.arange(math.ceil(lo), math.floor(hi)):
+            sb = state(recs[B], t, signs[B], *windows[B])
+            sa = state(recs[A], t + o, signs[A], *windows[A])
+            if sb is None or sa is None:
+                continue
+            tab[(sb, sa)] += 1
+            tot[(sb, sa)] += 1
+            if len(fb) and np.min(np.abs(fb - t)) <= 60:
+                near[(sb, sa)] += 1
+                near_tot[(sb, sa)] += 1
+        print(f"  {B} (B) vs {A} (A), {hi - lo:.0f} s overlap: "
+              + "  ".join(f"{sb[:3]}|{sa[:3]}={tab[(sb, sa)]}" for sb in states for sa in states))
+        print(f"      within 60 s of a {B} focal coda: "
+              + "  ".join(f"{sb[:3]}|{sa[:3]}={near[(sb, sa)]}" for sb in states for sa in states))
+    for name, t in (("all overlapping seconds", tot), ("seconds within 60 s of a B focal coda", near_tot)):
+        print(f"  pooled, {name}:")
+        for sb in states:
+            print("    B " + f"{sb:8}" + "  ".join(f"A {sa}: {t[(sb, sa)]:>6}" for sa in states))
+
+    print("\n## H2 P1 with partner state over the whole record")
+    cells = defaultdict(lambda: [0, 0])
+    bouts_cell = defaultdict(set)
+    for date, tags in PAIRS_DAYS.items():
+        for B in tags:
+            fb = [c for c in codas.get(B, []) if c["focal"] == 1]
+            if not fb or not windows.get(B):
+                continue
+            bm = bouts(fb)
+            for c in fb:
+                reg = regular(c)
+                if reg is None or any(math.isnan(x) for x in c["ici"][:4]):
+                    continue
+                sb = state(recs[B], c["t"], signs[B], *windows[B])
+                if sb is None:
+                    continue
+                for A in tags:
+                    if A == B or (A, B) not in offs:
+                        continue
+                    tA = c["t"] + offs[(A, B)]
+                    if any(x["focal"] == 1 and abs(x["t"] - tA) <= 2 and same_coda(x, c) for x in codas.get(A, [])):
+                        break
+                    sa = state(recs[A], tA, signs[A], 0, len(recs[A]["depth"]) / recs[A]["fs"])
+                    if sa is not None:
+                        cells[(sb, sa)][0] += reg
+                        cells[(sb, sa)][1] += 1
+                        bouts_cell[(sb, sa)].add((date, B, bm[c["row"]]))
+                        break
+    for sb in states:
+        print("    B " + f"{sb:8}" + "  ".join(
+            f"A {sa}: {cells[(sb, sa)][0]}/{cells[(sb, sa)][1]} ({len(bouts_cell[(sb, sa)])} bouts)" for sa in states))
+
+
 def main():
     import numpy as np
     ap = argparse.ArgumentParser()
     ap.add_argument("--retag", required=True)
     ap.add_argument("--tags", required=True)
     ap.add_argument("--list", action="store_true", help="list every (B level, A descent) coda")
+    ap.add_argument("--posthoc", action="store_true",
+                    help="post hoc (added after the frozen result): whole-record partner window "
+                         "and a 1 s timeline cross-tab of both wearers' states")
     a = ap.parse_args()
     codas = load_retag(a.retag)
     recs, signs, windows = {}, {}, {}
@@ -213,6 +293,10 @@ def main():
     def win(t):
         w = windows.get(t)
         return w if w else (math.inf, -math.inf)
+
+    if a.posthoc:
+        posthoc(codas, recs, signs, windows, offs)
+        return
 
     # ---------------- P1 ----------------
     cases, excl = [], defaultdict(int)

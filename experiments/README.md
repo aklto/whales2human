@@ -4229,3 +4229,16 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Companion state
+
+Independent check of the rival named in open [#539](https://github.com/DenisSergeevitch/whales2human/pull/539). See the [result](../theories/current/companion-state.md) and the [frozen plan](companion-state-plan.md). Inputs are the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table at `$D/S01/retag.csv` and fifteen [S06](../SOURCES.md#s06-depth-and-posture) v2 prh files in `$D/S06`. Every input is listed in [companion-state.sha256](companion-state.sha256), with paths relative to `$D`. Mendeley's per-file endpoint returned errors during this work. We took the files from the v2 zip (`https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2`) and checked each against the API's SHA-256. Python 3.13, NumPy, SciPy and pandas.
+
+~~~sh
+(cd "$D" && shasum -a 256 -c -) < experiments/companion-state.sha256
+python3 -I experiments/companion_state.py --retag "$D/S01/retag.csv" --tags "$D/S06" --list
+python3 -I experiments/companion_state.py --retag "$D/S01/retag.csv" --tags "$D/S06" --posthoc
+python3 -I experiments/companion_state_check.py "$D/S01/retag.csv" "$D/S06"
+~~~
+
+Expect clock offsets for 119a/b (76 matches), 078a/c (9), 090a/b (185), 091a/b (63) and 133a/b (9). P1 scores 259 codas in 25 bouts. Exclusions are 286 with no partner state, 102 disputed, 38 under five clicks and 17 with no caller state. The decisive cell (caller level, partner descending) has **0** codas, so the verdict is `INSUFFICIENT`. Shared descent gives 64/89 and both level 3/81. P2 gives 117/202 against 38/383, +0.480 [+0.325, +0.636]. The post hoc run gives 16 s within 60 s of a caller coda in the decisive state, against 1,549 s for shared descent. The whole-record partner window still gives 0. The recount prints 0/0 for the decisive cell, 106/168 for shared descent and the same P2 counts. It differs only in the caller-descending, partner-level cell (0/4 against 4/4), because exact matching drops the 078a/c pair and 133b is read over its whole record. No manual steps.
