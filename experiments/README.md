@@ -4229,3 +4229,15 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Partner departure
+
+The [T01 partner-departure test](../theories/current/partner-departure.md) follows the [frozen plan](partner-departure-plan.md). Inputs are the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table at `$D/S01/retag.csv` and eight [S06](../SOURCES.md#s06-depth-and-posture) v2 prh files in `$D/S06`. All are listed with SHA-256 in [partner-departure.sha256](partner-departure.sha256), with paths relative to `$D`. The archive files came from the v2 zip (`https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2`). Python 3.13, NumPy and SciPy.
+
+~~~sh
+(cd "$D" && shasum -a 256 -c -) < experiments/partner-departure.sha256
+python3 -I experiments/partner_departure.py --retag "$D/S01/retag.csv" --tags "$D/S06"
+python3 -I experiments/partner_departure_diag.py --retag "$D/S01/retag.csv" --tags "$D/S06"
+~~~
+
+Expect offsets of 1870.16 s (119a−119b, 76 matches), 2466.84 s (078a−078c, 9), 1449.71 s (090a−090b, 185) and 2000.20 s (091a−091b, 63). There should be 15 solo partner departures and 13 solo own departures, both with mean 0.000 codas per window. The rotation means are 0.367 and 0.400, with p = 1.0000 for both. The verdict is `INCONCLUSIVE (positive control failed)`. There are 10 shared departures with mean 0. The post hoc diagnostic prints 0 focal codas in the 120 s before an own onset and 1 in the first 30 s. Over 23 onsets inside annotation stretches it prints 0 wearer and 0 other-voice codas before onset, against 93 and 75 from 30 to 150 s after. The rotation null uses a fixed seed, so the printed means are exact. No manual steps.
