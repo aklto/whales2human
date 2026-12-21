@@ -46,6 +46,10 @@ These checks were added after the frozen result and are descriptive only.
 
 [`companion_state_check.py`](../../experiments/companion_state_check.py) was written without importing the scorer. It uses pandas, exact 1 ms gap matching, a different offset estimator and no dispute screen. It also finds **0** codas from a level caller with a descending partner and 168/168 shared descents (106 regular). It reproduces P2 exactly: 117/202 against 38/383. The two programs differ in one small cell (caller descending, partner level). Exact matching finds fewer than 5 shared codas on 078a/c, so the checker drops that pair and the scorer's 4/4 there. The checker also reads 133b over its whole record, adding 4 non-regular 133a codas. 133b's pitch reads +0.6° at its steepest descent, so its pitch channel is suspect. Both programs flip its sign, and it matters only for partner states.
 
+## Related open work
+
+[#541](https://github.com/DenisSergeevitch/whales2human/pull/541) (@weals-theater) audits #539's paired comparisons. It finds that all seven join different recording dates, and on the links it can rebuild there is still no level partner while the wearer descends. This check reaches the same gap by a different route: each caller's own tag depth, clocks aligned from codas heard on both tags, and the authors' focal flags for caller identity.
+
 ## What this does and does not show
 
 - It does not refute #539. It shows that, on the only tags where a companion's own movement can be read, a companion that called during the wearer's descent was itself descending every time. The rival #539 names is not excluded, and nothing here favours the partner effect.
