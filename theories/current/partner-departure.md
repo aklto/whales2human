@@ -27,6 +27,8 @@ These checks were written after the frozen result. They explain it and do not re
 - Of 497 focal codas on the eight tags, **0** started in the 120 s before the wearer's own deep-dive onset and **1** in the first 30 s after it. 198 started 30–300 s after onset, during the descent. The rest started before a tag's first deep dive (165) or long after an onset (133).
 - Inside the annotated stretches there are 23 deep-dive onsets. Codas from **any voice** on the departing whale's tag in the 120 s before onset: wearer 0, other voices 0. From 30 to 150 s after onset: wearer 93, other voices 75.
 
+**Independent recount.** [`partner_departure_check.py`](../../experiments/partner_departure_check.py) does not import the scorer. It uses raw pressure and a different onset rule: the last sample at 5 m or shallower before the first sample deeper than 50 m. It finds the same 23 onsets inside annotation stretches, with **0** codas of any voice before them and 161 from 30 to 150 s after (168 with the scorer's rule).
+
 This matches the caller-side pattern in [W02](../../discoveries/dive.md) and the observation in [#502](https://github.com/DenisSergeevitch/whales2human/pull/502) that later linked calls were already deep. It also fits the separate companion-state check (local branch `companion-own-state`, not yet submitted), where annotated codas concentrated in shared descents.
 
 ## Coverage, not silence
