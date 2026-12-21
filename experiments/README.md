@@ -4229,3 +4229,15 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Coincident starts on the May 2018 tags
+
+[Result](../theories/current/coincident-2018.md) · [Plan](coincident-2018-plan.md), frozen before scoring. Inputs: the 27 [S04](../SOURCES.md#s04-may-recordings) first worksheets (download links in [lead-runs/inputs.tsv](lead-runs/inputs.tsv)) under `$D/S04/`, and [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv` under `$D/S01/` for the implementation check. Requires `xlrd`.
+
+~~~sh
+(cd "$D" && shasum -a 256 -c -) < experiments/coincident-2018.sha256
+python3 -I experiments/coincident_2018.py --s19a "$D/S01/retag.csv"
+python3 -I experiments/coincident_2018.py --s04 "$D/S04"
+~~~
+
+The `--s19a` check must print 154 shared-click rows. The frozen block must show 272 cross-flags, C0 52 vs 19.81, R+ 276 vs 181.92, R− 304 vs 192.07 and `H_shared supported`. The screened block shows 35 vs 17.75, jitter 35 vs 33.23 and `H2: no specificity`. The `--s04` run reads 515 labelled rows (274 wearer, 241 other) with 0 shared-click rows, 1 cross-flag and 16 bouts in 15 clips. It gives C0 5 vs 3.50 (O/E 1.430, p 0.259) and `FROZEN VERDICT (H1): insufficient (E(C0) < 5)`. R+ is 55 vs 32.48 and R− 42 vs 33.66. Against jitter it gives 5 vs 5.08 with `H2: no specificity`. It lists the five C0 pairs by clip and worksheet row (header is row 1). Runtime is about a minute. No manual steps.

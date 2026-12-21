@@ -27,6 +27,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-387 Third gap transfer](gap-transfer.md) | All 24 cue assignments preserved the four April gains. Seek more independently localized turns per recording. |
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
+| [NEW · Coincident starts in May 2018](coincident-2018.md) | The holdout of the frozen 50 ms window had too few pairs (5 vs 3.50 expected, floor 5). The centre matched local jitter (5 vs 5.08). Pool more unused, continuously annotated tags. |
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
