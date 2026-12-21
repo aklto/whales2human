@@ -35,6 +35,10 @@ This matches the caller-side pattern in [W02](../../discoveries/dive.md) and the
 
 Missing annotation is not silence. The [annotation coverage](annotation-coverage.md) problem applies here with full force. A tag on a whale logging at the surface can be partly out of the water, surface recordings are noisier, and S19A does not document which stretches were annotated exhaustively. These records therefore cannot say whether whales are quiet before a deep dive. They show only that **no annotated call is available in the two minutes before any of these 23 departures**, which is the window a listener-at-surface test of T01 needs.
 
+## Related open work
+
+[#155](https://github.com/DenisSergeevitch/whales2human/pull/155) (@siriusfreak) found any voice in the 2 minutes before only 2 of 78 dives and noted that calls late in surface stays are rarely annotated. [#94](https://github.com/DenisSergeevitch/whales2human/pull/94) (@sliday) found a fast opening in the minute before 1 of 87 departures and in the minute after 16. This study reaches the same coverage gap from the partner's side: B's solo departures with A as the caller, on clock-aligned pairs.
+
 ## What this means for T01
 
 - A test of T01 cannot use these annotations to ask whether a call heard at the surface predicts the listener's departure. No call is marked there.
