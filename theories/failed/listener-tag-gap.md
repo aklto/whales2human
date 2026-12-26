@@ -107,6 +107,16 @@ Only 3 dates contribute, 2015-03-31 gives 91 of the 160 rows, and the per-direct
 
 **The planned flag for "B calling while the call arrives" contains part of the response (found at review).** It also counts a coda that B starts up to 1 s after the call. Of its 41 flagged rows, 8 are flagged only by such a coda, and all 8 count as a response. With codas started by the end of the call only, the SMD is −0.33 and fails the 0.25 rule as well. B then called within 10 s after 12 of 98 logged and 4 of 29 "unlogged" calls when it was not calling, and after 16 of 20 and 13 of 13 when it was. The verdict stays.
 
+**Who calls next (post hoc, 26 December 2026).** @abarsegov split the response by order in a [comment](https://github.com/DenisSergeevitch/whales2human/pull/3272#issuecomment-8088562692), and [our own script](../../experiments/cause-logged-listener/who_next.py) gives the same counts ([output](../../experiments/cause-logged-listener/output-who-next-posthoc.txt)). Almost all of the difference comes after A has already called again.
+
+| Within 10 s of the end of A's call | Strict copy | Loose copy only | Difference |
+| --- | ---: | ---: | ---: |
+| B starts before A's next coda | 22 of 118 | 8 of 42 | −0.004 |
+| A calls again first, then B | 6 of 118 | 9 of 42 | −0.163 |
+| any order, as scored above | 28 of 118 | 17 of 42 | −0.167 |
+
+The first row changes sign between dates (+0.036, −0.080, +0.071). So the raw −0.167 is hardly about B answering the scored call. The 45 responses are 38 different codas of B. The verdict stays, and neither row compares heard with missed calls.
+
 **Clock (post hoc).** For each pair, the start differences of strictly matched codas lie within 0.091 s of the constant (n = 75, 9, 176, 60).
 
 ## Verdict
@@ -114,7 +124,7 @@ Only 3 dates contribute, 2015-03-31 gives 91 of the 160 rows, and the per-direct
 - **Primary exposure: no natural experiment.** 0 unlogged calls among 160 eligible. The assumptions cannot be tested, Stage 5 Cause *found* **not passed**. The plan did not foresee an empty group. "Not passed" is the only reading its pass rule allows.
 - **Strict exposure: the plan's balance rule fails** on depth gap. Not passed.
 - **The 0 of 160 follows largely from the design.** Eligibility keeps calls inside both tables' listed stretches and below 5 m, on pairs chosen for shared codas. It does not show that sperm whales, or their tags, never miss calls.
-- An independent recount ([recount.py](../../experiments/cause-logged-listener/recount.py), pandas and its own reader, [output](../../experiments/cause-logged-listener/output-recount.txt)) gives the same 497/102/155/80/160, 160/0 and 118/42, every point SMD, the placebo difference and 28/118 against 17/42. It reuses the plan's rules and the listed clock constants. It does not recompute bootstrap intervals, the adjusted difference, the date tables, diag.py or review.py. Those two import score.py.
+- An independent recount ([recount.py](../../experiments/cause-logged-listener/recount.py), pandas and its own reader, [output](../../experiments/cause-logged-listener/output-recount.txt)) gives the same 497/102/155/80/160, 160/0 and 118/42, every point SMD, the placebo difference and 28/118 against 17/42. It reuses the plan's rules and the listed clock constants. It does not recompute bootstrap intervals, the adjusted difference, the date tables, diag.py, review.py or who_next.py. Those three import score.py.
 
 ## What to preserve
 
