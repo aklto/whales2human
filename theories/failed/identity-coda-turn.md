@@ -16,8 +16,9 @@ credited to it by its own tag, while the listener was no deeper than 20 m and
 its heading could be read. 121 were the clan identity coda `1+1+3` and only
 **17 were of other types, in 5 episodes**. The plan needed 20 in 6. Pooled,
 the listener turned 16.5° after a `1+1+3` and 16.4° after other types over the
-next 30 s, but in each of the 5 episodes with both types the turn after
-`1+1+3` was the larger one. Caller credit is contradicted or untested on the
+next 30 s. In each of the 5 episodes with both types the turn after
+`1+1+3` was the larger one, but only 4 of them compare both types on the same
+listener. Caller credit is contradicted or untested on the
 two dates that hold 11 of the 17 other-type codas. Stage 4 Listener, check
 *found*: **not passed**. The bar does not move. *(Replaced: "138 codas of the
 other tagged whale reached a shallow listener"; "The listener turned 16.5°
@@ -132,6 +133,9 @@ the frozen scorer's moments and model unchanged. None of this is a test.
   +1.3° (mean +11.1°). The same contrasts over the 30 s before the coda are
   mixed: −34.2, +61.6, +7.6, +1.8 and −3.3° (mean +6.7°). The first episode
   (29 April 2014) reads sw14_119b's faulty heading (next point).
+- **Within a listener (added 26 December 2026).** @abarsegov pointed out in a [comment](https://github.com/DenisSergeevitch/whales2human/pull/3260#issuecomment-8088728540) that an episode joins both directions of a tag pair. In the first of the 5 episodes the only `1+1+3` moment has 119a as listener and all five others have 119b, so it compares two whales. **Only 4 episodes compare both types on one listener**, by +45.5, +4.7, +4.2 and +1.3° (078c twice, 090b, 091b). The large one does not follow the coda: on the 7 and 4 moments of 078c with a readable turn before the coda, the difference is +109.7° before and +39.7° after. With 119b's compass repaired instead of dropped, 14 turns change and the pooled means are 15.93° and 15.71°.
+- **The same coda on the listener's tag (added 26 December 2026).** The 60 above are copies within 2 ms. Allowing any other-voice coda within 1 s, as in a second [comment](https://github.com/DenisSergeevitch/whales2human/pull/3260#issuecomment-8088875093), links 78 of the 138. The two tags agree on `1+1+3` against other types for 74 of the 78. The other four matter: in the episode of 31 March the caller's tag has 4R2 and 6i where 090b's has `1+1+3`. Among codas on which both tags agree, no episode has both types on one listener.
+  Both points come from [a script of our own](../../experiments/identity_coda_turn_pairs.py) ([output](../../experiments/identity-coda-turn/pairs-output.txt)) that agrees with @abarsegov's counts.
 - **Bootstrap draws.** Replayed with the scorer's seed, the primary bootstrap
   gives the scorer's intervals and drops 0 of 2,000 draws.
 - **A faulty compass (added 25 December 2026).** The published heading of
@@ -177,7 +181,8 @@ tabulated by coda type, so this explanation is likely but not shown here".)*
 ## What it means
 
 - Pooled turns are nearly equal, but in all 5 episodes with both types the
-  turn after `1+1+3` was larger (one of them on sw14_119b's faulty compass). The backward placebo is as large as the
+  turn after `1+1+3` was larger (one of them on sw14_119b's faulty compass and
+  between two different listeners, so 4 compare both types on one listener). The backward placebo is as large as the
   adjusted score, its within-episode contrasts are mixed and its windows
   overlap other moments' outcomes, so it is a weak control. The adjusted value
   changes sign with the horizon and rises to +31° on covered moments only.
