@@ -61,7 +61,7 @@ Callers are the authors' local `Whale` roles. Joined to the retagged table (S19A
 
 [Script](../../experiments/ornament_echo_posthoc.py), written after the frozen run. It does not change the verdict.
 
-- The echo share after an ornamented cue is 2/46 = 4.3%, against 3.4% after other cues. The one-sided 95% upper bound is **13.1%**. This bound treats the 46 cues as independent. 26 of them come from one date, so the true bound may be wider. That was not computed.
+- The echo share after an ornamented cue is 2/46 = 4.3%, against 3.4% after other cues. The one-sided 95% upper bound is **13.1%**. This bound treats the 46 cues as independent. **How much that matters (added 26 December 2026).** @abarsegov worked it out in a [comment](https://github.com/DenisSergeevitch/whales2human/pull/3280#issuecomment-8088135031), and a separately written [script](../../experiments/ornament_echo_bounds.py) gives the same numbers ([output](../../experiments/ornament-echo-bounds.txt)). The 46 cues are 46 different codas, but 17 of them are also the answer in another turn, and they come from 27 recordings on 9 dates, 26 of them from 2 March 2015. If recordings are independent, any dependence inside them leaves the bound below 20% (19.6%). If only dates are independent, a correlation of 0.17 between cues of one date is enough for 20% to stay possible, at 0.20 the bound is 20.9%, and with any dependence inside dates it is 39.7%. The correlation is not measured here. So whether an echo after one ornament in five is excluded depends on the unit assumed.
 - **What the design could detect (corrected 26 December 2026).** This was worked out only after the result. If a *total* share of the ornamented cues is followed by an ornament:
 
 | Ornamented cues answered by an ornament | Gate of 5 reached, 46 independent cues | Rule says "found" (95% range) | "not found" | abstains |
@@ -77,7 +77,7 @@ Callers are the authors' local `Whale` roles. Joined to the retagged table (S19A
 
   *Replaced:* this page first said that a planted 10% share reaches the gate in 83% of draws (38% for 5%, 97.5% for 15%, 99.6% for 20%). Those draws added the share *on top of* the 2 observed echoes. At 10% that makes about 14% in total, so the figure must not be set beside the 13.1% bound, which is a total share.
 
-If the cues were independent, an echo after more than about one ornament in seven would be unlikely on these recordings. They are not independent (clustered on one date, and turns are chained), so the true bound may be wider; this was not computed. A rarer echo cannot be excluded.
+If the cues were independent, an echo after more than about one ornament in seven would be unlikely on these recordings. They are not independent, and with whole dates as units even one in three is not excluded (above). A rarer echo cannot be excluded under any of these assumptions.
 
 ## Post hoc after review (25 December 2026)
 
@@ -107,7 +107,7 @@ A second reviewing agent, without our reasoning, recounted the result from the p
 - **T-38 was missing**, here and in the plan. The page had said that no earlier test was found, and had proposed S04 and S05 without saying that T-38 already used both.
 - **"7 of the 46 cues"** holds under one assumed label rule. The count under T-1034's rule, 13, is now beside it ([script](../../experiments/ornament_echo_labels.py), [output](../../experiments/ornament-echo-labels.txt)).
 - **#1053** was listed with 13 dates. Its links come from five.
-- **"The true bound is wider"** was not computed. It now says "may be".
+- **"The true bound is wider"** was not computed. It then said "may be", and the size is now worked out under [what the zero can exclude](#post-hoc-what-the-zero-can-exclude).
 
 ## Limits
 
@@ -143,9 +143,10 @@ python3 -I experiments/ornament_echo_posthoc.py --dialogues "$D/S01/sperm-whale-
 python3 -I experiments/ornament_echo_check.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p" --posthoc
 python3 -I experiments/ornament_echo_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p" --retag "$D/S01/retag.csv"
 python3 -I experiments/ornament_echo_labels.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
+python3 -I experiments/ornament_echo_bounds.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
 ```
 
-The last three commands were added after review (outputs: [recount](../../experiments/ornament-echo-check-posthoc.txt), [review](../../experiments/ornament-echo-review.txt), [label rules](../../experiments/ornament-echo-labels.txt)). Each saved file is the full printed output of its command. Until 26 December the first of these three files had a header typed by hand; its numbers are unchanged.
+The last four commands were added after review (outputs: [recount](../../experiments/ornament-echo-check-posthoc.txt), [review](../../experiments/ornament-echo-review.txt), [label rules](../../experiments/ornament-echo-labels.txt), [bounds](../../experiments/ornament-echo-bounds.txt)). Each saved file is the full printed output of its command. Until 26 December the first of these three files had a header typed by hand; its numbers are unchanged.
 
 Expected outputs: [score](../../experiments/ornament-echo-score.txt), [independent recount](../../experiments/ornament-echo-check.txt) (standard library, written separately; identical exclusion counts and tables), [post hoc](../../experiments/ornament-echo-posthoc.txt). The recount (second and fourth command) needs only the standard library, the others numpy, the third also scipy. The first command runs 2,000 shuffles in well under a minute. The fifth takes about 20 minutes, almost all of it for the planted echoes.
 
