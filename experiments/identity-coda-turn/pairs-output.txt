@@ -1,0 +1,25 @@
+1. EPISODES WITH BOTH CLASSES, BY LISTENER (moments of 1+1+3 / other types)
+  episode 2 (2014-04-29): sw14_119a 1/0, sw14_119b 0/5; episode difference +21.1 deg; on one listener: none
+  episode 4 (2015-03-19): sw15_078a 5/0, sw15_078c 8/4; episode difference +24.1 deg; on one listener: sw15_078c +45.5 deg
+    sw15_078c, only the 7/4 moments with a readable turn before the coda: difference before +109.7 deg, after +39.7 deg
+  episode 5 (2015-03-19): sw15_078c 18/2; episode difference +4.7 deg; on one listener: sw15_078c +4.7 deg
+    sw15_078c, only the 18/2 moments with a readable turn before the coda: difference before +7.6 deg, after +4.7 deg
+  episode 10 (2015-03-31): sw15_090b 14/2; episode difference +4.2 deg; on one listener: sw15_090b +4.2 deg
+    sw15_090b, only the 14/2 moments with a readable turn before the coda: difference before +1.8 deg, after +4.2 deg
+  episode 12 (2015-04-01): sw15_091b 8/4; episode difference +1.3 deg; on one listener: sw15_091b +1.3 deg
+    sw15_091b, only the 8/4 moments with a readable turn before the coda: difference before -3.3 deg, after +1.3 deg
+  episodes that compare both classes on one listener: 4
+
+2. POOLED TURN WITH THE COMPASS OF sw14_119b REPAIRED (1+1+3, other)
+  as published: 16.47, 16.40
+  repair by acc: 15.93, 15.71; turns changed 14
+  repair by mag: 15.93, 15.71; turns changed 14
+
+3. THE SAME CODA ON THE LISTENER'S TAG (any other-voice row within 1 s)
+  linked 78 of 138; strict 2 ms copies 60; same class on both tags 74
+    differs: episode 1, listener sw14_119b, caller's tag 1+1+3, listener's tag 6R
+    differs: episode 8, listener sw15_090b, caller's tag 1+1+3, listener's tag 6i
+    differs: episode 10, listener sw15_090b, caller's tag 4R2, listener's tag 1+1+3
+    differs: episode 10, listener sw15_090b, caller's tag 6i, listener's tag 1+1+3
+  both classes on one listener in one episode, linked: 1
+  both classes on one listener in one episode, linked with agreeing class: 0
