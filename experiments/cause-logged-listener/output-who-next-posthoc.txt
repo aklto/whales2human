@@ -1,0 +1,9 @@
+B starts within 10 s of the end of A's call          strict copy   loose copy only   difference
+  any order (the plan's response)                     28/118        17/42          -0.1675
+  B before A's next coda                              22/118         8/42          -0.0040
+  A again first, then B                                6/118         9/42          -0.1634
+windows with a response 45, distinct codas of B among them 38
+B before A's next coda, by date (strict, loose only, difference)
+  2014-04-29  5/23  2/11  +0.036
+  2015-03-31  3/67  3/24  -0.080
+  2015-04-01  14/28  3/7  +0.071
