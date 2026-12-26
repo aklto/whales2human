@@ -1,0 +1,11 @@
+cues 46, echoes 2; distinct cue codas 46, of which also a target of some turn 17
+recordings with cues 27, sizes [8, 5, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+dates with cues 9: {'2014-04-16': 2, '2015-03-02': 26, '2015-03-19': 1, '2015-03-26': 4, '2015-03-31': 5, '2015-04-01': 2, '2015-04-10': 3, '2016-04-24': 2, '2016-05-13': 1}; recordings of the largest date 9
+independent cues: one-sided 95% upper bound 0.1306
+independent recordings, any dependence inside: P(<= 2 echoes | share 0.20) is at most 0.0450; upper bound 0.196
+independent dates, any dependence inside: upper bound 0.397
+independent dates, beta-binomial inside: P(<= 2 | 0.20) reaches 0.05 at correlation 0.170
+  correlation 0.05: upper bound 0.157
+  correlation 0.10: upper bound 0.177
+  correlation 0.20: upper bound 0.209
+  correlation 0.30: upper bound 0.236
