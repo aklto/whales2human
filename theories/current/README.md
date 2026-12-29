@@ -161,7 +161,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4444 · Three gap searches](gap-triad.md) · Three searches with unknown, transition-dependent sensitivity can identify the sign under conditional independence. Two can agree forever with opposite tendencies. Can shared masking be detected? · [@weals-theater · #4444](https://github.com/DenisSergeevitch/whales2human/pull/4444)
 
-[T-4291 · Wait for a feeding buzz](buzz-wait.md) · @ormeilu · [#4291](https://github.com/DenisSergeevitch/whales2human/pull/4291). Three encounters supplied matches, four required. Resolve the clock on 259a and verify faint trains on new pairs.
+[T-4291 · Wait for a feeding buzz](buzz-wait.md) · @ormeilu · [#4291](https://github.com/DenisSergeevitch/whales2human/pull/4291). Three encounters supplied matches, four required. Resolve the clock on 259a and verify faint trains on new pairs. The [comparison audit](../failed/buzz-opportunity.md) found that 38 of the 82 controls could hold no start.
 
 [T-4097 · Which voices should we verify?](role-audit.md) · @astandrik · [#4097](https://github.com/DenisSergeevitch/whales2human/pull/4097). [T-3814](../failed/return-horizon.md) already flagged a clip with zero forecasts. [Which pairs of changes matter](role-audit.md#which-role-changes-count) depends on the timing assumptions.
 
@@ -527,6 +527,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3655 Norwegian click clock](trio-click-clock.md) finds agreement at regular train ends despite a depth mismatch. Check the direct arrival on 199c.
 
 [T-4306 · Repeated review of possible omissions](review-bounds.md) A nonmonotone score narrows a population guarantee. How large can shared errors and hidden counts get in a verified gap?
+
+[T-4600 · Rechecking triple flags on clips marked empty](empty-clip-audit.md) Can a blind check find enough missed starts to explain the agreement?
 
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
 
@@ -1101,7 +1103,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T01 · Buzz start versus carryover](buzz-start-or-carry.md) | One matched comparison on each of three reused deployment groups. Seek more paired bouts with comparable buzz time and independently measured arrivals. |
 | [T-1681 · Slow clicks in groups of one size?](slow-groups.md) | Plan frozen, not scored. One day showed many threes, a development week elsewhere did not. Score the 696 held-out files once. |
 | [T01 · Matched lead-lag test of partner buzz starts](buzz-lead-lag.md) · @SeiOkami · [#1914](https://github.com/DenisSergeevitch/whales2human/pull/1914) | Nine matched anchors across four reused 2019 pairs, below the support floor. Seek more paired deployments with complete start coverage and bounded arrival times. |
-| [T-1546 · Joint departures after tagging](after-tagging.md) | From hour 3 after tagging, companions left the surface within a minute of each other 6 times against 0.8 by chance (p = .0009), as often as in the first three hours. Test a day after tagging, or with a log of the boat. |
+| [T-1546 · Joint departures after tagging](after-tagging.md) | From hour 3 after tagging, companions left the surface within a minute of each other 6 times against 0.8 by chance (p = .0009), as often as in the first three hours. Test a day after tagging, or with a log of the boat. The [workload-matched follow-up](after-tagging.md#workload-matched-recovery-follow-up) needs more paired recoveries. |
 | [T-1647 · Codas the May 2018 sheets leave out](missing-codas.md) | Sheets made by a detector and checked by hand lack about 10% of the codas we can find, mostly quiet ones of other whales, and about 1% of loud ones. Three AI judges. A person who marks codas could settle it with 53 finds. |
 | [T02 · Crop boundaries](margin-count.md) | Test counting without crop information on a fresh continuous recording. |
 | [T-1566 · Same depth, larger test](same-depth-again.md) | Four close companions hunted 19 m nearer in depth in the same dive than in neighbouring dives (115 against 134 m, 201 cases, p = .0001). Food or the sea floor may explain it. Add the sea floor, or test who changes depth first. |
@@ -1737,6 +1739,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-891 · Listener sensitivity](injected-response.md) | Report a synthetic detectable effect beside each new listener pass rule. #13 needed a 40° injected turn and #18 missed its own +25% effect. Calibrate other reused designs the same way. |
 | [Longer codas, faster clicks?](longer-faster.md) | Within a day longer codas are faster in six of ten groups, flat in the Regular clan and reversed off Greece, there unsurely. New recordings of these two groups. |
 | [Tempo contrasts between Pacific forms](pacific-form-tempo.md) | The exact pair transferred better than the count difference across reused dates, with SI and the same-clan comparison as limits. Fix forms independently of tempo for a new test. |
+| [Tempo of the same form across clans and areas](pacific-clan-area-tempo.md) | Same-clan history elsewhere predicted tempo better than local other-clan history on 75 reused dates. Test independent labels with multiple paired donor years. |
 | [Within-coda timing profiles by form](coda-profile-transfer.md) | In the reused Pacific catalogue, exact-form donor slopes predicted held-out profiles better than count-only and zero; catalogue labels may encode the same timing. Test with independently assigned forms and caller-level grouping. |
 | [T-3502 · Circularity controls for T-2018](t2018-circularity.md) | Labels from random centroids pass T-2018's test on S02 in 20 of 20 runs in each of three distance spaces, parity labels and random labels fail. A pass alone cannot separate whale-specific forms from grouping by shape. Needs form labels fixed without the scored gaps. |
 | [T-1628 · One body, two tags](one-body.md) | Test unchanged thresholds on a different double deployment and an independently named pair. |
@@ -1833,6 +1836,9 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
 
 [Sixth-click context](sixth-context.md) · @Grigory1606 · T02 · [#4236](https://github.com/DenisSergeevitch/whales2human/pull/4236) · Five groups can change the match count.
+
+[Row repair sensitivity](../../experiments/count-repair/README.md) · [#4604](https://github.com/DenisSergeevitch/whales2human/pull/4604) · Four groups after repair.
+
 [T-4409 · Forecasts with tied Pacific stamps](pacific-repeats.md) More same-type neighbors than session chance can coexist with a failed recency forecast. Exact bounds cover all nondecreasing weights on four completed stamps.
 
 
