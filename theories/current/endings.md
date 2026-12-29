@@ -30,6 +30,8 @@ Compare with calls at the same click number, elapsed time and initial pace. Repe
 
 **What would change our minds?** Losing the advantage over matched calls on independently marked recordings would weaken the interpretation of a biological ending cue. A consistent advantage across recording teams would strengthen the structural claim. [Exactly one click left](../failed/one-click-left.md) has already failed as a general rule.
 
+**This test has been done once, in raw sound from two seas** ([T-3250](../../discoveries/own-clicks.md)). A program that knows nothing of endings put together the clicks that seem to come from one caller, also past the end. Read afterwards, the advantage over matched calls stays in the Gulf of Mexico, +22 of 100 (13 to 29), with 795 of 846 sure forecasts right and between 79 and 86 of 100 over the plausible readings of the open calls. At the moment of the forecast, with nothing later heard, 767 of 918 were right, and with a second reader only 733 of 1,226. So as a live forecast it stays open. At the Pacific recorders there is no verdict, because a blind look by eye disagreed with the program too often. Both annotators were programs, and the eye was that of an AI. Who made the clicks stays open with one microphone. A person who marks such calls blind would still add to it.
+
 ## Sensitivity check
 
 An independent replay of the frozen 600 ms moved-boundary plan is in [PR #167](https://github.com/DenisSergeevitch/whales2human/pull/167). Its score rule survives, but literal trigger-gap cuts abstain in every forecast, so the plan-compliant verdict is **no verdict**. It reuses the same encounters and is not biological replication; the proposed blind annotation test above remains necessary. For S05, `SegmentWhale` is an overlap index, not proof of caller continuity; any-voice results are sensitivity checks.
@@ -200,10 +202,12 @@ the whole call would make it. Take the floor as the 5th percentile of
 marked interior levels in a file. One ordinary click-to-click drop
 would then take the next click below it at 7.6% of endings (95%
 7.1–9.1% over groups). The figure is 6.3% at the first click and 7.8%
-at a click the whale did follow. The frozen plan reads this as the
-faint tail **ruled out on S62R**, but its 0.10 limit sat close to that
-null. Post hoc, planted fades were caught behind 15% or more of
-endings when planted as a driftless walk of the pooled interior steps,
+at a click the whale did follow. The frozen rule in
+[#3258](https://github.com/DenisSergeevitch/whales2human/pull/3258)
+excluded fades only within the sensitivity of the level test. Its
+0.10 limit sat close to that null. Post hoc, fades were caught when
+planted behind 15% or more of endings as a driftless walk of the
+pooled interior steps,
 and behind 10% or more when they fall steadily by 1 to 3 dB per click;
 5% is not reliably caught. The 64 slowed endings, the W01-like case,
 score 10.4% (3.9–16.5%) and are too few to tell; they are quieter rows
@@ -217,8 +221,18 @@ merged. [#1592](https://github.com/DenisSergeevitch/whales2human/pull/1592)
 (merged) found unmarked same-pulse-interval clicks of at least half the
 row's median amplitude no more often after the end than before the
 first click. An unmarked next click between the floor and that
-threshold (a median 3.5 dB band, present in 70% of rows) is covered by
-neither test.
+threshold (a median 3.5 dB band, present in 70% of rows) fell outside
+both tests.
+
+A [follow-up on the same recordings](../../experiments/s62r-offaxis-blindband/results.md)
+found compatible pulses after 70 rows and before 55 in that band (500 of
+687 paired rows had room for a match). The wider search gave 122 after
+and 127 before and recovered only 361 of 606 planted weak pulses.
+Hidden continuations remain unresolved. At fixed row lengths the level
+test detected the simulated fades chiefly through the last visible drop.
+[#3823](https://github.com/DenisSergeevitch/whales2human/pull/3823)
+examines a related problem. A source can leave a fixed angular sector
+while still clicking. These S62R measurements cannot establish a change in direction.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
 

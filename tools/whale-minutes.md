@@ -8,6 +8,8 @@
 
 This page adds a tool and corrects some directions. It says nothing new about whales.
 
+**Buzz-like rows of clicks in the same sound,** with the number that the whale has here: [T-4066](whale-buzzes.md).
+
 ## Use it
 
 ```python
@@ -20,7 +22,7 @@ def table(kind):
 whales = table("whales")
 ```
 
-**Which rows to start with?** Leave out the days of other animals and the recordings in which the array does not fit. For anything about pace leave out the uneven and the short rows too:
+**Which rows to start with?** Leave out the days of other animals, the recordings in which the array does not fit, and [the double clicks of Virginia Canyons](#are-they-all-sperm-whales). For anything about pace leave out the uneven and the short rows too:
 
 ```python
 days = pd.read_csv("experiments/whale-minutes/days.csv", dtype=str, keep_default_na=False)
@@ -28,11 +30,16 @@ fits = table("recordings")[["recorder", "recording", "fit"]]
 whales["day"] = whales.recording.str[:8]                    # the UTC day on which the recording begins
 whales = whales.merge(days[["recorder", "day", "kind"]], how="left", on=["recorder", "day"], validate="many_to_one")
 whales = whales.merge(fits, how="left", on=["recorder", "recording"], validate="many_to_one")
-likely = whales[(whales.kind != "other") & (whales.fit >= 70)]                         # 15,573 of 15,832 rows
-paced = likely[likely.uneven.between(0.5, 10, inclusive="left") & (likely.steady >= 60)]   # 13,369 rows
+double = whales.recorder.isin(["VAC2018-510", "VAC2019-510"]) & (whales.interval >= 1.4) & (whales.low >= 0.9)   # 47 rows
+share = whales[~double].groupby(["recorder", "day"]).pulses.transform(lambda x: x.notna().mean())
+whales.loc[share.index[(whales.kind[share.index] == "sperm") & (share < 0.15)], "kind"] = ""   # 3 rows of 19 days that were `sperm` by these clicks alone
+likely = whales[(whales.kind != "other") & (whales.fit >= 70) & ~double]                 # 15,527 of 15,832 rows
+paced = likely[likely.uneven.between(0.5, 10, inclusive="left") & (likely.steady >= 60)]   # 13,341 rows
 ```
 
 This is a first screen and no proof that a row is a sperm whale. Where `kind` is empty we cannot tell. Keep these days, and see whether your answer stays without them.
+
+**For a forecast at recording start**, the day's `kind` can use this recording and later ones. In 154 cases, hiding either part alone keeps the mark for sperm whales but hiding both removes it even with earlier tracks available. [T-3774](../experiments/day-at-start/README.md) gives the earlier evidence per file and checks both ways of treating uncertain days.
 
 | Folder | One row is | Rows |
 | --- | --- | ---: |
@@ -40,6 +47,7 @@ This is a first screen and no proof that a row is a sperm whale. Where `kind` is
 | `recordings` | a recording that we listened to, most of them 5 or 9 minutes long, up to 19 | 58,609 |
 | `whales` | a whale in a recording | 15,832 |
 | `minutes` | such a whale in one minute | 77,699 |
+| `pairs`, [made in some seconds](#which-whales-clicked-in-the-same-minute) | two whales of one recording, in one minute in which both clicked | 48,633 |
 | `slow` | five or more clicks some 4 to 8 seconds apart, as males make them. We do not know how many are chance. In [an earlier test](../discoveries/slow-click-listeners.md#tried-to-break-it) 241 of 737 such rows were still there after every click had been moved by up to 2 s | 2,319 |
 
 Every folder has one file for each of the 32 deployments. The tables call a deployment `recorder`: `BLE2018-384` is the device 384, laid at Blake Escarpment in 2018. [recorders.csv](../experiments/whale-minutes/recorders.csv) says where each lay, as far as that is published. [days.csv](../experiments/whale-minutes/days.csv) says [what kind of animal](#are-they-all-sperm-whales) was probably heard on each day with a whale.
@@ -67,7 +75,7 @@ Times are UTC. A recording belongs to the hour and the day in which it begins. M
 | | `hz16` to `hz4096` | sound in nine octaves around these frequencies, clicks included, hydrophone 1, middle value of the full minutes, dB of full scale. In recordings at 8 kHz the last one ends at 4 kHz |
 | `whales` | `whale` | its number in this recording. It means nothing in another one |
 | | `first`, `last` | it was followed from 30 s before `first` to 30 s after `last`, s from the beginning of the recording |
-| | `bearing` | where it is, degrees. **Zero is not north** but the arm of hydrophone 2, seen from above, and it grows towards the other level arm. The recorders have no compass |
+| | `bearing` | where it is, degrees. **Zero is not north** but the arm of hydrophone 2, seen from above, and it grows towards the other level arm. The recorders have no compass, but [passing ships](whale-north.md) say where north is at 25 of them. At four, `2022`, `2023`, `2024` and `AE22023-705`, [bearings run anticlockwise](whale-north.md#recorders-that-hear-the-world-mirrored) |
 | | `turn` | how fast the bearing changes over the whole track, degrees a minute |
 | | `height` | degrees above the horizon, middle value of its clicks |
 | | `depth`, `range` | how deep the whale is and how far away on the map, m: from the height of its clicks, the height of their echoes off the surface and the delay between the two. Here the middle value of its minutes. A minute has none if fewer than 8 clicks of one train have an echo, if the three do not fit together within 3 degrees ([why](../experiments/adeon/echo-check.md)), if no depth between the surface and 1,500 m fits best, or if click and echo come in lower than 9.5 degrees on average. That is mostly beyond six times the depth of the recorder. Off a slope a whale can be deeper than the recorder |
@@ -79,6 +87,10 @@ Times are UTC. A recording belongs to the hour and the day in which it begins. M
 | | `pulses` | time between the pulses inside a click, ms. It grows with the length of the whale. Empty if it is not clear, with fewer than 60 clicks, if the clicks are not nearly those that we had followed while we listened, and always at 8 kHz. 7,452 whales have it |
 | `minutes` | `minute` | counted from the beginning of the recording, the first is 0. The first and the last minute of a track are often not full, and the last one of a recording can be short. A half minute at the end is left out, so the clicks of the minutes can add up to less than those of the whale |
 | | `clicks`, `interval`, … | the same for this minute alone. A whale can be silent in it: then `clicks` is 0, and the bearing is worked out from the half minutes around it. An interval belongs to the minute in which it ends, and `interval` needs 5 steady ones |
+| `pairs` | `a`, `b` | the numbers of the two whales in this recording, the lower one first. Each two are there once for a minute |
+| | `side` | bearing of `b` less that of `a`, from -180 to 180, degrees |
+| | `angle` | the angle between their directions from the recorder, with bearing and height, degrees |
+| | `metres`, `deeper` | the straight distance between them, depth included, and the depth of `b` less that of `a`, m. Empty unless both have a depth and a range in this minute |
 | `slow` | `begin`, `end`, `clicks` | first and last slow click, s from the beginning of the recording, and how many |
 | | `gap`, `scatter` | usual time between them (of gaps from 3.5 to 9 s), s, and by which share a gap differs from those around it |
 | `days.csv` | `with_pulses`, `jasco_…`, `kind` | how many of the whales of the day have `pulses`. For the others see [below](#are-they-all-sperm-whales) |
@@ -86,6 +98,20 @@ Times are UTC. A recording belongs to the hour and the day in which it begins. M
 | | `corner`, `x_cm`, `y_cm`, `up_cm` | the hydrophone in which the three arms meet, and their lengths |
 | | `lean`, `toward` | how far the upright arm leans, degrees, and on which bearing the true upright lies. 0 also where we could not measure it |
 | `moved.csv` | `from`, `lean`, `toward` | the same for a recorder that leaned another way from this day on |
+
+### Which whales clicked in the same minute?
+
+**Two whales of one recording need not have been there at the same time.** The rows of `whales` make 17,503 pairs within a recording, and 4,314 of them were never followed at the same time. So ask `pairs`, which has only minutes in which both clicked. This table is not stored here. The [program](../experiments/whale-minutes/pairs.py) makes it from `minutes` in some seconds, with the standard library alone:
+
+```sh
+python3 experiments/whale-minutes/pairs.py      # expect 48633 rows, 13908 of them with a distance
+```
+
+```python
+together = table("pairs").groupby(["recorder", "recording", "a", "b"]).agg(minutes=("minute", "size"), angle=("angle", "median"), metres=("metres", "median"))
+```
+
+These are 12,848 pairs in 2,970 recordings, and 4,814 of them have a distance. Another 341 pairs were followed together and are not in it. 275 of them share only a half minute at the end of a track, which `minutes` leaves out, and in the shared minutes of the other 66 one of the two is silent. Nothing is left out because of the day, the recording or the angle. So take those that you trust, for both whales. No angle proves two animals, and in 739 pairs the middle one is under 6 degrees. The same minute is not the same second. And a distance is as rough as the depths and ranges of both ([below](#what-the-tables-cannot-say)).
 
 ## Are they all sperm whales?
 
@@ -95,11 +121,13 @@ Times are UTC. A recording belongs to the hour and the day in which it begins. M
 - **`other`**: fewer have, their clicks are high as well (the middle value of `low` is under 0.68 before rounding), and there are four whales or more. Most of them are probably not sperm whales, but on five of these 18 days one or more have clear pulses.
 - **Empty: we cannot tell.** Whales far away have low clicks and blurred pulses. And 77 days look like `other`, but have fewer than four whales. So few sperm whales would often look like that by chance, as @DenisSergeevitch found. At 8,000 samples a second pulses cannot be read at all.
 
+**At Virginia Canyons most trains that click every 1.5 to 3 s are no hunting sperm whales** ([#3654](../theories/current/virginia-ticks.md)). They are a double click of an unknown caller on or near the sea floor, mostly by night from March to July and in October. It has a steady spacing of 4 to 5 ms, so `pulses` takes it for a whale. Leave out rows of VAC2018-510 and VAC2019-510 with `interval` of 1.4 or more and `low` of 0.9 or more: 18 of 764 and 29 of 398. We measured 20 of them: 18 are the double click, the other 2 only if the window of our rule begins 8 ms earlier. Without them 19 days lose the mark `sperm` and count as "cannot tell" ([list](../experiments/virginia-ticks/results/later.txt)). The tables here still hold them. The lines [above](#use-it) leave them out *(since 28 December 2026, [#4262](https://github.com/DenisSergeevitch/whales2human/pull/4262), before that they kept 28 of them in `paced`)*.
+
 JASCO, who made the recorders, [marked sperm whales, pilot whales and dolphins hour by hour](../SOURCES.md#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata), with programs, of which half a percent was checked by hand. Some of these programs are often wrong, the marks for pilot whales include killer whales, and those for dolphins can be either. They speak about an hour, not about one of our tracks. Still, on days of the kind `other` there are fewer marks for sperm whales and more for pilot whales. The list has a column for pilot whales on 16 of them, and marks some on 10. Of the kind `sperm` it is 22 of 444:
 
 | `kind` | Days | Whales | Days in JASCO's list | Sperm whales marked in | Pilot whales in | Dolphins in |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `sperm` | 939 | 12,145 | 444 to 469 | 43% | 1% | 56% |
+| `sperm` | 939 | 12,145 | 444 to 469 | 43% | 1% | 57% |
 | `other` | 18 | 240 | 16 to 17 | 6% | 34% | 57% |
 | empty | 407 | 3,447 | 343 to 355 | 18% | 9% | 46% |
 
@@ -111,8 +139,10 @@ JASCO, who made the recorders, [marked sperm whales, pilot whales and dolphins h
 
 ## What the tables cannot say
 
+**Losing marks at random can break too many histories.** With two isolated recordings added together, [six-click runs survived more often](../discoveries/six-in-mixtures.md) than the same number of random losses predicted. Click level helped on nine further pairs. These mixtures do not estimate the wild loss rate.
+
 - **A whale is a direction.** Whales closer than about 6 degrees can run into one row or swap clicks. A high `uneven` can be a sign of that, but nobody knows how many such rows it shows. A whale that is silent for more than a minute or two, or comes back in the next recording, gets a new number. So never add up whales over recordings.
-- **No row does not mean no whale.** A row needs about three minutes of steady clicks from one direction that moves by less than 3 degrees in 30 seconds. A whale that is heard more briefly, or swims past close by, can have none. At Wilmington most are missing, as @GusevV1987 pointed out: of 188 recordings in which [#2559](../discoveries/shared-depth-elsewhere.md) gives a whale a depth, 128 have no row here. At Savannah Deep it is 35 of 138, at Blake Escarpment 163 of 1,197. Clicks are beamed forward as well, so a whale that turns away disappears, and noise hides faint ones: compare hours with a like background at one recorder.
+- **No row does not mean no whale.** A row needs about three minutes of steady clicks from one direction that moves by less than 3 degrees in 30 seconds. [A faint whale that clicks slowly is lost sooner](#how-faint-may-a-whale-be). A whale that is heard more briefly, or swims past close by, can have none. At Wilmington most are missing, as @GusevV1987 pointed out: of 188 recordings in which [#2559](../discoveries/shared-depth-elsewhere.md) gives a whale a depth, 128 have no row here. At Savannah Deep it is 35 of 138, at Blake Escarpment 163 of 1,197. Clicks are beamed forward as well, so a whale that turns away disappears, and noise hides faint ones: compare hours with a like background at one recorder.
 - **Some recordings cannot be used.** In 379 of them `noise` is above -40, and no whale could be followed: 234 at `WIL2020-371` between 9 January and 21 July 2021, 143 at `VAC2019-510` between 26 October 2019 and 14 July 2020. And at `VAC2018-506` the delays stop fitting the array at about 21:30 on 26 June 2018. Before that day the middle `fit` is 94, from then on 26. Do not count these as hours without whales.
 - **The recordings are chosen.** They are those of [#2069](../theories/failed/start-stop.md): @abarsegov's program listened to the first 45 seconds of the first recording of every hour and took the hours with enough clicks. The folder `hours` shows what was left out. In 702 hours only some of the recordings are here. Without this folder you cannot count whales by hour of the day.
 - **Not every open recorder is here.** AEON has 15 more deployments inside the Gulf of Maine, 2021 to 2025, in the same archive (`aeon/audio/aeon2` to `aeon5-wib`). [#2233](../discoveries/gulf-course.md) used some.
@@ -134,9 +164,70 @@ We took whales that the tables follow alone, put their clicks among those of oth
 | 5 to 7 | 607 | 74% | 90% | 66%, 82% |
 | 8 or more | 154 | 79% | 92% | 62%, 77% |
 
-We did it 9,022 times with 2,297 clear whales of 31 recorders. The table has only the 6,469 times in which the whale kept 60 steady intervals between the other clicks and the background there. We left out the other 2,553. So this is the rate for clear whales. We did not measure it for faint ones.
+We did it 9,022 times with 2,297 clear whales of 31 recorders. The table has only the 6,469 times in which the whale kept 60 steady intervals between the other clicks and the background there. We left out the other 2,553. So this is the rate for clear whales. For faint ones see [below](#how-faint-may-a-whale-be).
 
 **Does the program invent whales?** We gave the clicks of 4,426 recordings random times within 20 seconds, so that the directions stay and the rhythm goes. It then followed 168 whales that do not exist, where the real recordings give 1,624. With 60 steady intervals and `uneven` from 0.5 to 10, none of the invented ones are left, and 1,389 of the real ones.
+
+## How faint may a whale be?
+
+**The same whale is found less often with half of its clicks.** We took 66 loud whales with a click every 0.40 to 0.62 s and turned them down step by step in the sound of another recording of the same recorder. Then the same again with every second click silenced: the same recording, as loud, with about half of the clicks ([plan](https://github.com/lemonleks/whales2human/blob/b96f56071e/experiments/whale-minutes/found-plan.md), public before, [program](../experiments/whale-minutes/found.py), [output](../experiments/whale-minutes/found.txt), [#4270](https://github.com/DenisSergeevitch/whales2human/pull/4270)).
+
+![Share of the whales found against the loudness of their middle click. Fast whales pass one half at 11.4 dB and reach 94% at 16. The same whales with every second click silenced pass one half at 14.8 dB and reach 84% at 20. Whales that are slow by nature pass it at 12.8 dB and reach 95% at 20.](../experiments/whale-minutes/found.png)
+
+| Middle click over the noise | Fast whale: found | The same whale, half of its clicks | Others, slow by nature |
+| --- | ---: | ---: | ---: |
+| 10 dB | 27% | 5% | 5% |
+| 12 dB | 59% | 21% | 41% |
+| 14 dB | 89% | 39% | 64% |
+| 16 dB | 94% | 67% | 68% |
+| 18 dB | 97% | 77% | 91% |
+| 20 dB | 97% | 84% | 95% |
+
+**By the plan a slow whale is lost clearly more often.** Over the five levels from 10 to 18 dB 73% of the whales are found with all clicks and 42% with half of them, 31 points fewer (26 to 37). The level at which half of them are found rises by 3.4 dB (2.7 to 3.9). @abarsegov [counted it again](https://github.com/DenisSergeevitch/whales2human/pull/4270#issuecomment-8136051814) and gave each whale the better of its two halves: in 84 of 330 trials the whole one is found and both halves are lost, in 2 the whole one is lost and at least one half is found, a gap of 25 points (20 to 30). The 22 that are slow by nature did better, 1.4 dB behind the fast ones (−0.1 to 4.6), which alone would prove nothing. They are other whales at other places, with a click every 0.93 s in the middle where the halved ones have one every 1.06, and in 19 of the 132 halves the gap is more than 10% off twice the old one. Why they did better we do not know.
+
+**Known before: that slow whales are lost more easily.** @abarsegov measured it on 4,335 of these recordings for the [pace in company](../discoveries/crowd-pace.md#does-our-way-of-counting-make-it), on a question of @cheack, who tested what it does to that finding [off the coast](../experiments/lost-slow-coast/README.md) and [with other arrays](../experiments/lost-slow-arrays/README.md). With clicks 10% slower 8% of 8,459 whales were lost. New here is how much it hangs on the loudness, and that `loud` does not show it.
+
+- **Compare pace, number or presence of whales at one recorder and in like noise.** Then ask it again with `loud` of 20 or more, and give both answers. That does not take the fault away: of whales at a true 20 dB it leaves 94% of the fast ones and 77% of the halved ones
+- **Fast whales against slow ones: ask once more with [the fast ones that would still be found with half of their clicks](#would-a-fast-whale-still-be-found-with-half-of-its-clicks)**
+- **`loud` does not tell how faint a whale is.** It is the middle of the clicks that were found, and none is taken under 11.8 dB. Whales whose middle click lay at 10 to 14 dB read 16 to 17. Of 184 tracks with `loud` over 16 and up to 18 the true level was 10 to 18 dB in 178
+- **The spacing of the pulses goes first.** Of the whales that had one, 68% are read again at 14 dB with the right pace and spacing if they are fast, 25% if halved, 37% if slow by nature
+- **The pace is that of the part that was followed.** Of 686 tracks that pass the lines on top of this page 19 are wrong by more than 10% against the whale's clicks in that part, and 58 against all its clicks, 38 of 316 if it was halved. Which stretch is loud enough to be followed changes the answer *(found by our adviser, GPT-6.3 Astra, after the page was written)*
+
+**Which pages may hang on it?** Those that compare presence, number or pace of whales in these tables under unlike noise. The closest that we know: [who makes the rows like codas](../discoveries/coda-makers.md), [slow clicks](../theories/current/slow-click-summary.md), [pace of a group](../theories/failed/group-pace-agreement.md), [return to a depth](../theories/failed/depth-return.md), [pace and the choice of depth](../theories/current/pace-depth-choice.md). We counted these and six more again on stricter tables, [on our branch](https://github.com/lemonleks/whales2human/blob/350483d5ae/experiments/whale-minutes/strict.md). No main finding turns round there, and two results no longer pass a line that they had passed only just. That comes as a request of its own.
+
+It says which whales are lost first, not how many are missing at a place. Most of the fast ones are from Blake Escarpment and Virginia Canyons.
+
+### Would a fast whale still be found with half of its clicks?
+
+**A check for anybody who compares fast whales with slow ones.** The slow whales that were lost cannot be brought back. But of each fast one we can ask whether it would still be followed if every second click were missing. [halved.csv.gz](../experiments/whale-minutes/halved.csv.gz) has the answer for 12,594 of the 12,595 tracks with 0.66 s or less from click to click. The clicks are taken out of the kept list, once the even and once the odd ones, with all that comes from the bearing of the whale until its next click, and the whales of the recording are looked for again ([plan](https://github.com/lemonleks/whales2human/blob/5172df2f34/experiments/whale-minutes/halved-plan.md), public before, [program](../experiments/whale-minutes/halved.py)). The missing one, `VAC2018-510` 20190705T172139Z, is not followed at all on our second computer.
+
+**Taking clicks out of the list and silencing them in the sound gave nearly the same rates.** Of 660 halves of 66 whales, at 10 to 18 dB, 41.7% are found one way and 42.0% the other, a difference of −0.3 points (−2.7 to +2.0). 26.7 and 26.4% pass as slow whales that are good for questions of pace. Of a single half the two ways say different things in 64 and 52 of the 660, so trust the shares and not one line of the table ([rows](../experiments/whale-minutes/halved-check.csv), [output](../experiments/whale-minutes/halved-check.txt)).
+
+```python
+halves = pd.read_csv("experiments/whale-minutes/halved.csv.gz", dtype={"recorder": str})   # two lines for each fast track, one for each half of its clicks
+track = ["recorder", "recording", "whale"]
+halves = halves.merge(likely[track + ["interval"]], on=track, suffixes=("", "_whole"))                       # the same days and recordings as in `paced`
+passes = (halves.steady >= 60) & halves.uneven.between(0.5, 10, inclusive="left") & halves.interval.between(0.8, 1.2)   # as a slow whale
+fast = halves[passes & halves.interval_whole.between(0.4, 0.6)]
+slow = paced[paced.interval.between(0.8, 1.2)]
+for low, high in ((0, 18), (18, 22), (22, 99)):        # the example below. Each half counts one half, with its own loudness
+    f, s = (x[x.recorder.isin(["2022", "2023", "2024"]) & (x.loud > low) & (x.loud <= high)] for x in (fast, slow))
+    print(low, high, len(f) / 2, len(s), len(f) / 2 / (len(f) / 2 + len(s)))
+```
+
+In `halves` the columns `interval` and `loud` are what the whale would have had with half of its clicks.
+
+**If your answer stays when only these fast ones count, it survives this check.** Fast whales and whales that are slow by nature may still differ in how often the program finds them, even at the same loudness. An example: are the faint whales at the entrance of the Gulf of Maine really fast? The share of the fast ones (0.40 to 0.60 s) among fast and slow ones (0.80 to 1.20), recorders `2022`, `2023` and `2024` ([output](../experiments/whale-minutes/halved-entrance.txt)):
+
+| `loud` | As found | Only what passes with half of its clicks |
+| --- | ---: | ---: |
+| Up to 18 dB | 95% (93 to 96) | **79%** (74 to 83) |
+| 18 to 22 dB | 80% (75 to 85) | 66% (59 to 73) |
+| Over 22 dB | 37% (25 to 51) | **27%** (17 to 41) |
+
+By the plan **the faint ones are still fast more often,** by 51 points (38 to 61) where it was 57 as found.
+
+**It is a check and no correction.** It does not give the true share of the fast ones. Whales that are slow by nature passed more often than silenced halves, 42 of 100 against 174 of 660, or 163 of the 550 halves that have a click every 0.80 to 1.20 s as they do. They were other whales at other places, but the check may be too hard on the fast ones. How much of what is left comes from our program it does not tell, nor why the faint ones are fast: they may be farther away, or click more softly because they click fast. It says nothing between 0.66 and 0.80 s, and nothing about the size, because the pulses cannot be read again without the sound. Only 5 of the 66 whales are from the entrance of the Gulf, and all from recorders with 16,000 samples a second.
 
 ## Which way is up? Some published directions were wrong
 
@@ -148,7 +239,7 @@ A direction needs the shape of the array and its vertical. The shape is no secre
 - **What speaks for these leans.** The horizon, which can only veto a lean: where a recorder leans by 10 degrees or more, 3 to 70% of the half minutes of whales would lie more than 5 degrees below it with the mast, and 0 to 1% do with the lean. The rule asks only that this share does not grow by more than 1 in 100. A second recorder: from 28 October to 16 November 2019 `BLE2019-705` lay beside `BLE2018-384`, 89 m away by our coordinates and about 280 m by #2968, and heard the same whales. The turn between the directions of these whales on both, and the vertical of `BLE2019-705`, give 16.5 degrees from 28 October and 22.8 degrees from 5 November, 1.7 and 3.9 degrees away from our vertical. For 120 whales within 4 km both have a depth in minutes that overlap. It differs by 32 m or less for half of them and by more than 100 m for 6% ([output](../experiments/whale-minutes/two.txt)). And a second person: @GusevV1987 [found](https://github.com/DenisSergeevitch/whales2human/pull/2986#issuecomment-8071450932) 2.9 degrees to August 2019, 10.4 from 3 to 23 October and 17.5 from 28 October to 11 November, which we split in two, with a program of his own.
 - **The same from the heights alone.** @abarsegov [noticed](https://github.com/DenisSergeevitch/whales2human/pull/2986#issuecomment-8072528674) that with straight paths the echoes at `WIL2019-532` fit an upright mast better. But sound is faster in the warm water above, so its paths bend, and an echo comes in steeper than a straight line says. [`heights.py`](../experiments/whale-minutes/heights.py) lets the paths bend and looks for the direction of up for which the height of a click and the delay foretell the height of its echo ([output](../experiments/whale-minutes/heights.txt)). The planes, from which the leans above come, only give the dates on which a lean changes. The program assumes that whales are higher than the recorder, so only recorders deeper than 400 m have a line. It settles in 17 of 21 cases, 0.1 to 4.0 degrees from our vertical, and where we have a lean of 9 degrees or more 0.1 to 3.6. In four cases it does not settle: `WIL2017-511` in both its times, `BLE2018-384` from 5 November 2019 and `SAV2017-510`.
 - **For eight days the depths of #2968 agree better.** For whales within 4 km of both recorders, from 28 October to 4 November 2019 half of the depths at `BLE2018-384` agree with `BLE2019-705` within 36 m with our shape and lean (143 whales) and within 12 m with those of @abarsegov (135 whales). From 5 November it is 11 m with ours (43 whales) and 84 m with theirs (7 whales) ([their count](https://github.com/DenisSergeevitch/whales2human/pull/2986#issuecomment-8073766643)). The second recorder and the heights both put the lean of the first eight days at 16.5 degrees, where our tables have 18.2.
-- **At some recorders up is not sure.** Of the clicks of followed whales 56% come from more than 5 degrees below the horizon at `HAT2018-381`, 47% at `JAX2018-494`, 43% at `CHB2018-493`, and 13 to 28% at `CHB2017-507`, `VAC2018-510`, `VAC2019-510`, `2022` and `HAT2019-378` ([all](../experiments/whale-minutes/directions.txt)). Off a slope whales can be deeper than the recorder. Or the recorder leans, and no lean passed the rule.
+- **At some recorders up is not sure.** Of the clicks of followed whales 56% come from more than 5 degrees below the horizon at `HAT2018-381`, 47% at `JAX2018-494`, 43% at `CHB2018-493`, and 13 to 28% at `CHB2017-507`, `VAC2018-510`, `VAC2019-510`, `2022` and `HAT2019-378` ([all](../experiments/whale-minutes/directions.txt)). Off a slope whales can be deeper than the recorder. Or the recorder leans, and no lean passed the rule. **[Passing ships](whale-north.md#which-recorders-lean-every-ship-tells-near-or-far) show that `HAT2018-381` leans,** by 15 ± 2 degrees, and by 9.5 with the echoes. At `HAT2019-378` and at `VAC2018-510` from March 2019 on they fit a recorder that stands square on the slope. At the others they cannot tell.
 - **VAC2017-375 is not in the tables.** Only 33% of its loud clicks had fitted one shape, [80% were asked for](../experiments/adeon/far-first-plan.md#outcome-23-december-2026-0220-utc).
 
 **Published directions.** The verticals of [#2069](../theories/failed/start-stop.md), which other pages use too, were fitted to the clicks. Five of them were upside down (`HAT2018-501`, `BLE2017-501`, `VAC2019-510`, `VAC2018-510` and `JAX2017-504`). That mirrors the bearings, and a test that compares whales of one recorder does not notice it. With our directions half of the clicks of followed whales move by 10 degrees or more in height, or by 5 or more in bearing, at these recorders (up to 300 clicks of each recording, inverted verticals turned round first):
@@ -161,6 +252,8 @@ A direction needs the shape of the array and its vertical. The shape is no secre
 | `BLE2018-384` from 5 November 2019 | 19° | 1° | 52% | 0% |
 | `WIL2019-532` before 6 April 2020 | 12° | 1° | 0% | 0% |
 | `BLE2018-384` from 28 October to 4 November 2019 | 11° | 1° | 25% | 0% |
+
+**Which published results does this touch?** 148 of them use these recorders. [The list](../experiments/whale-minutes/studies.md) says for each whether it can matter, and what happens without the doubtful rows.
 
 **Two tests that rest on bearings, again with our directions** ([plan](../experiments/whale-minutes/recount-plan.md), public before the numbers, [output](../experiments/whale-minutes/recount.txt)). **Both stay failed:**
 
@@ -198,13 +291,16 @@ A pattern that you find in the tables is a lead. It is no confirmation, whatever
 
 | Question | Where |
 | --- | --- |
+| Can a gap appear when two clicks reach one recorder less than 8 ms apart? | [#3326 · Two recorders](../theories/current/ble-missing-middle.md), [controlled mixtures](../experiments/ble-missing-middle/mixtures.md) and [the echo alternative on field recordings](../experiments/ble-missing-middle/echoes.md), including [a failed waveform score](../experiments/ble-missing-middle/isolated.md#does-the-reflected-waveform-recognise-its-own-partner) |
+| How stable is the nearest neighbour under shared and separate range errors? | [T-3919, nearest hunting track](../experiments/nearest-shift/results.md) on the [T-3145](../theories/failed/heard-click.md) roster |
 | Do whales heard together click at a like pace? | [#1978](../discoveries/shared-pace.md), [#2022](../discoveries/shared-pace-north.md), [#2097](../discoveries/shared-hour.md), [#2150](../discoveries/shared-reach.md), [#2310](../discoveries/own-pace.md), [#2564](../discoveries/crowd-pace.md), [#2671](../theories/current/surely-other.md) |
 | Do they share a course, a depth, a formation? | [shared course](../discoveries/shared-course.md), [#1976](../discoveries/shared-course-hatteras.md), [#1782](../theories/failed/shared-course-elsewhere.md), [#2233](../discoveries/gulf-course.md), [#2311](../discoveries/own-course.md), [shared depth](../discoveries/shared-depth.md), [#2559](../discoveries/shared-depth-elsewhere.md), [side by side](../discoveries/side-by-side.md), [#1731](../discoveries/shared-course-leverage.md), depth by [distance](../theories/failed/depth-by-distance.md) and by [month](../theories/failed/depth-by-month.md) |
 | Do they start, stop or dive together? | [#1523](../theories/failed/dive-follow.md), [#2069](../theories/failed/start-stop.md), [#2558](../theories/failed/dive-in-step.md) |
-| Does a whale react to a neighbour? | [#1255](../theories/failed/neighbour-clicks.md), [#1522](../discoveries/group-keeps-course.md), [#1692](../theories/failed/depth-disagreement.md), [#1760](../theories/current/newcomer.md), [#1954](../theories/failed/rank-spacing.md), [#1999](../theories/failed/gap-keeping.md), [#2035](../theories/current/depth-yield.md), [#2229](../theories/current/unseen-turns.md), [#2295](../theories/current/front-rear.md), [#2443](../theories/current/adeon-company-speed.md), [#1789](../theories/current/depth-refresh.md), [#1916](../theories/current/turn-forecast.md), [#1877](../theories/failed/bearing-loss.md), [#2444](../theories/failed/faster-side.md), [#2445](../theories/failed/adeon-company-straightness.md), [#2559](../theories/failed/newcomer-depth.md), [#2562](../theories/failed/descent-asymmetry.md), [#2576](../theories/failed/depth-choice.md), [#2577](../theories/failed/bearing-reversal.md), [#2621](../theories/failed/level-neighbours.md), open: [#2331](https://github.com/DenisSergeevitch/whales2human/pull/2331), [#2389](https://github.com/DenisSergeevitch/whales2human/pull/2389) |
+| Does a whale react to a neighbour? | [#1255](../theories/failed/neighbour-clicks.md), [#1522](../discoveries/group-keeps-course.md), at other places [#3642](../theories/current/next-way-elsewhere.md), [#1692](../theories/failed/depth-disagreement.md), [#1760](../theories/current/newcomer.md), [#1954](../theories/failed/rank-spacing.md), [#1999](../theories/failed/gap-keeping.md), [#2035](../theories/current/depth-yield.md), [#2229](../theories/current/unseen-turns.md), [#2295](../theories/current/front-rear.md), [#2443](../theories/current/adeon-company-speed.md), [#1789](../theories/current/depth-refresh.md), [#1916](../theories/current/turn-forecast.md), [#1877](../theories/failed/bearing-loss.md), [#2444](../theories/failed/faster-side.md), [#2445](../theories/failed/adeon-company-straightness.md), [#2559](../theories/failed/newcomer-depth.md), [#2562](../theories/failed/descent-asymmetry.md), [#2576](../theories/failed/depth-choice.md), [#2577](../theories/failed/bearing-reversal.md), [#2621](../theories/failed/level-neighbours.md), open: [#2331](https://github.com/DenisSergeevitch/whales2human/pull/2331), [#2389](https://github.com/DenisSergeevitch/whales2human/pull/2389) |
 | What do slow clicks do? Only the three recorders at the Northeast Channel | [#1681](../theories/current/slow-groups.md), [#2038](../discoveries/slow-click-listeners.md), [#2122](../discoveries/slow-click-audience.md), [#2619](../theories/current/slow-click-answers.md), [#2748](../theories/current/slow-two-ways.md), [#2759](../theories/failed/slow-or-silent.md), open: [#2105](https://github.com/DenisSergeevitch/whales2human/pull/2105) |
 | Can one hydrophone, or the pulses, tell who clicks? | [#1435](../theories/current/adeon-click-attribution.md), [#1570](../theories/current/id-adeonline.md), [#1857](../experiments/adeon-spacing/README.md), [#1858](../theories/current/adeon-timescale-decay.md), [#2222](../theories/current/adeon-wideband-ipi.md), [#2686](../discoveries/who-clicks.md#a-first-look-in-another-ocean) |
 | Time of day, tide, current, instruments | [#1977](../theories/current/tide-depth.md), [#2135](../discoveries/whales-or-instruments.md), open: [#2273](https://github.com/DenisSergeevitch/whales2human/pull/2273) |
+| Who makes the slow trains at Virginia Canyons? | [#3654](../theories/current/virginia-ticks.md) |
 | How do hunting buzzes end? | [#3287](../theories/current/buzz-ends-in-sound.md) |
 
 ## Make it again

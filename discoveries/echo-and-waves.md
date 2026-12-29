@@ -6,6 +6,8 @@
 
 This page says nothing about what whales do or mean. It is about how far their second sound can be trusted and used.
 
+**Read again on 26 December** ([#3248](https://github.com/DenisSergeevitch/whales2human/pull/3248)). Our click finder had misread the noise after very loud sounds. With that mended the link is +0.65 with the wind (0.45 to 0.79) and +0.79 with the height of the waves (0.67 to 0.87). The finding stands. This page keeps the numbers of the first reading, and [both stand side by side here](../experiments/gulf-mended/README.md).
+
 ![Top: the echo dies away more slowly when the sea is rough. Middle: the length of the tail on 78 recorder days against the wind, near the lines that physics gives. Bottom: the agreement is best with the weather of the same hours, still there one day before, and gone four days off](../experiments/echo-and-waves/figure.png)
 
 *Top: the echo itself. Middle: every recorder day of the test, with nothing fitted. Bottom: the same test with the weather of other hours.*
@@ -87,6 +89,8 @@ If something else than the sea surface made these echoes, the tail would not kno
 
 - **The sea floor.** The microphone hangs 10 m above it. So every click also comes once more off the bottom, up to 13 ms later. How strong that copy is should tell mud from sand. Its delay gives the angle to the whale, and with the echo off the surface the distance and the depth. Then the tail can be computed whale by whale. This gets its own plan before any map of the sea floor is opened.
 - **Finding faint whales.** Click, copy and echo with the right width make one shape. Does looking for that shape find more whales, at the same number of false finds?
+- **Asked since at islands of the Pacific** ([T-4244](echo-steps.md)): yes, in a second planned test the tail goes with the wind there, too, but more loosely, +.33 (chance .002, 86 recordings of 16 recorders; without Saipan .019), and with the height of the waves +.45. More wind also makes more noise. With the noise taken out +.21 is left for the wind and +.39 for the height.
+- **Asked once more off the United States** ([T-4255](one-against-four.md)): not shown. The plan asked for the height of the waves, +.24 (chance .042, .01 needed, 57 days). The wind, not asked, gave +.51, with the noise taken out +.23.
 
 ## Closest results, and thanks
 

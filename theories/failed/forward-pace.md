@@ -116,7 +116,15 @@ only a timing warning. No comparison here identifies hearing, copying
 or a response. The [listener question](../current/listener-summary.md)
 stays open.
 
+**Follow-up, 26 December 2026.** @ivan-magda [removed the earlier target](pace-time-direction.md) from local history in [#3153](https://github.com/DenisSergeevitch/whales2human/pull/3153). The backward advantage increased from 1.011 to 1.084 points on all 93 cases. The earlier target's inclusion cannot explain most of that difference.
+
 The decisive improvement would be continuous, separately identified
 tracks through the gaps, with a record of when B is hunting and when
 its clicks could be measured. Choose whether the target is a typical
 forecast or a typical encounter before looking at the next recordings.
+
+**Follow-up, 26 December.** As [@solucas1 showed](https://github.com/DenisSergeevitch/whales2human/pull/2930#issuecomment-8067079020),
+the loss with a fixed fifth cannot distinguish a smaller contribution,
+such as a tenth, from none. [T-3333](pace-coverage.md) found a separate
+limit. Even perfect results on all 165 checks could not make our lower
+bound positive. A second reading leaves that conclusion unchanged.

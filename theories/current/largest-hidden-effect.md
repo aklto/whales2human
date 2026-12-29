@@ -12,7 +12,7 @@
 **What to believe now.**
 1. Off Dominica a whale at the surface hardly ever begins a dive in the two minutes after another whale's coda (once in 135 minutes), so a coda is not a common signal to dive now.
 2. The 0.72 limit pools times when the wearer had called with times when it had not. [Matching recent own calls](../../experiments/departure-own-history/) gives an upper limit of 4.75. For coming up from depth the recordings are also too few to exclude a strong answer.
-3. Whales turn and work harder around codas, but in the seconds just before a coda no less than in those just after it, so this looks like a lively mood and not like an answer.
+3. Across all codas, turning is already elevated before the call, consistent with a period of heightened activity. Whether effort also rises beforehand remains unclear when all 15 seconds needed to measure it must precede the first click. The separate test at [57 first codas](../../experiments/first-turn-time/README.md) leaves a prompt response possible.
 
 **What was known and what is new.** That whales hardly dive after a coda was already found in these recordings, by [T-1577](next-move.md) (1 of 61 departures came within a minute of a coda) and [T-1606](../failed/silence-before-leaving.md). [T-128](../failed/voice-quorum.md) saw no dive after two or more callers either, but only 0.7 were expected. New is the upper limit for each act, tried on planted answers first.
 
@@ -60,31 +60,39 @@ In plain numbers, per 100 windows after a coda and in like moments of the day:
 | Turns sharply, 30 s | 44 | 37 |
 | Swims harder, 30 s | 38 | 15 |
 
+*Added 28 December 2026 by @sergey-nechaev ([#4587](https://github.com/DenisSergeevitch/whales2human/pull/4587)):* do not read the second row as a rate. With the [drifting posture](../../discoveries/drifting-posture.md) put right it says 43 against 138, because one single second without a call, on 2 March 2015, stands for a whole class and brings 104 of the 138. If a class without a call needs 30 s or more, it is 28 as published and 26 put right. The limit for sharp turns goes from 3.5 to 3.2, and no verdict changes. [Second round of the posture audit](../../experiments/posture-audit/second-round.md)
+
 ## "Swims harder" passed as a rise. We withdraw it
 
 By the letter of the plan a rise is shown: both lower ends are above 1. **It does not mean an answer.**
 
 - **It is as strong before the coda** as after it: 4.1 against 3.6 times over the day, 1.8 against 1.6 near codas. For turns it is 3.7 against 2.5 and 2.1 against 1.2.
-- **Part of that is built in.** Codas follow each other closely, so about three quarters of the seconds before one coda are also after another. With each second counted on one side only, the picture stays: the excess before a coda is at least as large as after it.
+- **Part of that is built in.** Codas follow each other closely, so about three quarters of the seconds before one coda are also after another. Counting each second on one side only still gives higher estimates before than after, by window start.
 
 | Within 30 s, against like moments of the day away from codas | Only after a coda | Only before a coda | Both |
 | --- | ---: | ---: | ---: |
 | Turns sharply | 1.8 (0.8 to 4.2) | 5.1 (2.4 to 10.6) | 3.1 (2.2 to 4.5) |
 | Swims harder | 2.1 (1.3 to 3.3) | 3.6 (1.9 to 6.8) | 4.7 (3.1 to 7.3) |
 
+**[All codas, post hoc timing check](../../experiments/first-turn-time/README.md#all-codas).** Keep the 30 seconds before each coda end, but require the score to finish before the first click of any upcoming coda. The earlier estimate is **4.17 (1.67 to 10.40)** for turns and **2.14 (0.86 to 4.60)** for effort. Counting the 30 seconds back from the first click gives 3.96 (1.61 to 9.70) and 3.02 (1.19 to 7.66). The later estimates stay 1.79 and 2.06. The earlier excess is clear for turns. For effort the interval depends on where the 30 seconds begin.
+
 - **Our rule cannot tell the two apart.** Made-up whales that never answer, but work harder for 30 to 60 s on both sides of a coda, pass it in 82 to 100% of tries. We had only tried moods of 10 minutes before the score.
-- **At the first coda after two silent minutes nothing rises** (chosen after the score, 57 codas, 11 dates):
+- **At the first coda after two silent minutes neither count of window starts rises** (chosen after the score, 57 codas, 11 dates):
 
 | First coda of another whale, 30 s | Acts after | Acts before | After / before (95%) |
 | --- | ---: | ---: | ---: |
 | Swims harder | 14 | 16 | 0.88 (0.55 to 1.39) |
 | Turns sharply | 16 | 25 | 0.65 (0.27 to 1.55) |
 
-On false times this interval holds the truth in 94 to 99% of tries. It speaks against a doubling just after the first coda, but we chose it after seeing the result.
+On false times this interval holds the truth in 94 to 99% of tries. We chose this comparison after seeing the result. It speaks against a doubling of **marks dated by the start of each measurement window**.
+
+**[First codas only, timing check](../../experiments/first-turn-time/README.md).** Eleven of 25 earlier turn marks and seven of 16 earlier effort marks use measurements from after the coda ended. Keeping both direction measurements on their own side gives 11 turns after and 13 before, upper limit 2.13. Keeping all ten effort seconds gives 7 against 11, upper limit 1.90. Requiring the samples used in the centred means to fit too leaves 5 against 5, upper limit 3.76. The shorter windows have fewer possible starts. A doubling of prompt physical onsets remains possible in this first-coda comparison. The planned comparisons above are unchanged.
 
 ## "Goes down": why the low number is not a reaction either
 
 **25 December 2026 · [Follow-up by @Waland2](../../experiments/departure-own-history/) · [#3087](https://github.com/DenisSergeevitch/whales2human/pull/3087).** The day result reproduces. Comparing within the same recent wearer calling history leaves 32 of 48 departures with comparison time, one after another whale's coda against 1.78 expected. The upper rate ratio rises to 4.75. Among wearers with a recent call, only one group has any departure and both kinds of time. It gives no finite upper limit. Moving the wearer's history back by two minutes gives 1.27 across both histories. Call order within the exchange matters to the interpretation.
+
+**27 December 2026 · [Order of two codas, @ormeilu](../../experiments/surface-order/).** The wearer stayed shallow for 6 of 7 windows after decreasing click counts and 5 of 7 after increasing counts. The only two sequences with the same counts in opposite orders share their middle coda. Their forecasts start four seconds apart. No separate stays support an order comparison on the same tag. This leaves the departure limits above unchanged.
 
 - **Whales in a conversation stay up, whoever calls.** Most of these moments come while the listener itself is calling. After its own coda, with no other whale calling, it also did not go down (0 seen, 0.9 expected).
 - **For a silent listener we cannot tell.** If it had not called for two minutes, 0 dives were seen and 0.9 expected in 37 minutes. The limit is then **4.7 times** the like moments of the day. If we also ask that it does not call in the next two minutes, it is 9.6.
